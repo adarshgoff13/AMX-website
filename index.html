@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMX — Android Reimagined</title>
+  <meta name="description" content="AMX is a developer-focused Android reskin with less bloat, more power, and AI-native features." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar glass" id="navbar">
+    <a href="#hero" class="nav-logo" aria-label="AMX Home">
+      <span class="logo-a">A</span>
+      <span class="logo-text">AMX</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#showcase" class="nav-link">Showcase</a></li>
+      <li><a href="#docs" class="nav-link">Docs</a></li>
+      <li><a href="#download" class="nav-link">Download</a></li>
+      <li><a href="#dev-corner" class="nav-link">Dev Corner</a></li>
+      <li><a href="#support" class="nav-link">Support</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="ph ph-sun" id="themeIconSun"></i>
+        <i class="ph ph-moon" id="themeIconMoon"></i>
+      </button>
+      <a href="#download" class="btn btn-primary btn-sm">Download</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <i class="ph ph-list"></i>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu glass" id="mobileMenu">
+    <a href="#showcase" class="mobile-link">Showcase</a>
+    <a href="#docs" class="mobile-link">Docs</a>
+    <a href="#download" class="mobile-link">Download</a>
+    <a href="#dev-corner" class="mobile-link">Dev Corner</a>
+    <a href="#support" class="mobile-link">Support</a>
+  </div>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <div class="hero-content fade-in">
+      <div class="hero-badge glass">
+        <i class="ph ph-sparkle"></i>
+        <span>AMX v1.0 — Now Available</span>
+      </div>
+
+      <div class="hero-logo-wrap">
+        <div class="hero-logo-a">A</div>
+        <h1 class="hero-title">AMX</h1>
+      </div>
+
+      <p class="hero-tagline">Android Reimagined.<br />Built for Developers.</p>
+      <p class="hero-sub">Less bloat. More power. iOS smooth. AI native.</p>
+
+      <div class="hero-ctas">
+        <a href="#download" class="btn btn-primary btn-lg">
+          <i class="ph ph-download-simple"></i>
+          Download AMX
+        </a>
+        <a href="#docs" class="btn btn-outline btn-lg">
+          <i class="ph ph-book-open"></i>
+          View Docs
+        </a>
+      </div>
+
+      <div class="hero-stats glass">
+        <div class="stat">
+          <span class="stat-num">0</span>
+          <span class="stat-label">Bloatware</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">3×</span>
+          <span class="stat-label">Faster Builds</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">AI</span>
+          <span class="stat-label">Native Core</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PHONE SHOWCASE ═══════════════════ -->
+  <section class="section showcase-section" id="showcase">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Interface</span>
+        <h2 class="section-title">Built Different</h2>
+        <p class="section-sub">A UI that respects your intelligence — and your time.</p>
+      </div>
+
+      <div class="showcase-layout">
+        <!-- Phone Mockup -->
+        <div class="phone-wrap fade-in">
+          <div class="phone-frame">
+            <div class="phone-notch">
+              <div class="phone-cam"></div>
+            </div>
+            <div class="phone-screen" id="phoneScreen">
+              <!-- Screen content injected by JS -->
+            </div>
+            <div class="phone-home-bar"></div>
+          </div>
+          <div class="phone-glow"></div>
+        </div>
+
+        <!-- Feature tabs -->
+        <div class="showcase-features fade-in">
+          <div class="feature-tabs">
+            <button class="feature-tab active" data-screen="home">
+              <i class="ph ph-house"></i> Home Screen
+            </button>
+            <button class="feature-tab" data-screen="ai">
+              <i class="ph ph-brain"></i> AI Core
+            </button>
+            <button class="feature-tab" data-screen="dev">
+              <i class="ph ph-terminal"></i> Dev Tools
+            </button>
+            <button class="feature-tab" data-screen="settings">
+              <i class="ph ph-gear-six"></i> Settings
+            </button>
+          </div>
+
+          <div class="feature-cards">
+            <div class="feature-card glass" data-screen="home">
+              <i class="ph ph-layout"></i>
+              <div>
+                <h4>Glass UI System</h4>
+                <p>Frosted widgets, live blur, adaptive color extraction from wallpapers.</p>
+              </div>
+            </div>
+            <div class="feature-card glass" data-screen="ai">
+              <i class="ph ph-cpu"></i>
+              <div>
+                <h4>On-Device AI</h4>
+                <p>Runs entirely on your hardware. No cloud. No latency. No tracking.</p>
+              </div>
+            </div>
+            <div class="feature-card glass" data-screen="dev">
+              <i class="ph ph-code"></i>
+              <div>
+                <h4>ADB Enhanced</h4>
+                <p>Root by default, persistent ADB over Wi-Fi, full kernel access.</p>
+              </div>
+            </div>
+            <div class="feature-card glass" data-screen="settings">
+              <i class="ph ph-sliders-horizontal"></i>
+              <div>
+                <h4>Deep Control</h4>
+                <p>Every system parameter exposed. Animation scales, GPU governor, thermal profiles.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ DOCS ═══════════════════ -->
+  <section class="section docs-section" id="docs">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Documentation</span>
+        <h2 class="section-title">Start Building</h2>
+        <p class="section-sub">Everything you need to extend, port, or develop for AMX.</p>
+      </div>
+
+      <div class="docs-grid">
+        <a href="#" class="doc-card glass fade-in">
+          <div class="doc-icon"><i class="ph ph-rocket-launch"></i></div>
+          <h3>Installation</h3>
+          <p>Flash AMX on supported devices in under 10 minutes. Unlocked bootloader required.</p>
+          <span class="doc-link">Read guide <i class="ph ph-arrow-right"></i></span>
+        </a>
+        <a href="#" class="doc-card glass fade-in">
+          <div class="doc-icon"><i class="ph ph-brackets-curly"></i></div>
+          <h3>API Reference</h3>
+          <p>Full AMX system API docs — AI hooks, glass render engine, widget protocol.</p>
+          <span class="doc-link">View reference <i class="ph ph-arrow-right"></i></span>
+        </a>
+        <a href="#" class="doc-card glass fade-in">
+          <div class="doc-icon"><i class="ph ph-hard-drives"></i></div>
+          <h3>Custom ROM Guide</h3>
+          <p>Build your own AMX fork. Kernel sources, build scripts, and device tree examples.</p>
+          <span class="doc-link">Build now <i class="ph ph-arrow-right"></i></span>
+        </a>
+        <a href="#" class="doc-card glass fade-in">
+          <div class="doc-icon"><i class="ph ph-squares-four"></i></div>
+          <h3>Widget SDK</h3>
+          <p>Create, test, and publish home screen widgets using the AMX Glass Widget Protocol.</p>
+          <span class="doc-link">Get SDK <i class="ph ph-arrow-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ DOWNLOAD ═══════════════════ -->
+  <section class="section download-section" id="download">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Download</span>
+        <h2 class="section-title">Get AMX</h2>
+        <p class="section-sub">Choose your channel. Flash and go.</p>
+      </div>
+
+      <div class="version-selector glass fade-in">
+        <button class="version-btn active" data-version="stable">
+          <i class="ph ph-check-circle"></i> Stable v1.0
+        </button>
+        <button class="version-btn" data-version="beta">
+          <i class="ph ph-flask"></i> Beta v1.1-beta
+        </button>
+        <button class="version-btn" data-version="nightly">
+          <i class="ph ph-moon-stars"></i> Dev Nightly
+        </button>
+      </div>
+
+      <div class="download-content fade-in" id="downloadContent">
+        <!-- Injected by JS -->
+      </div>
+
+      <div class="compat-table-wrap fade-in">
+        <h3 class="compat-title">Device Compatibility</h3>
+        <div class="compat-table glass">
+          <div class="compat-row compat-header">
+            <span>Device</span><span>Status</span><span>Notes</span>
+          </div>
+          <div class="compat-row">
+            <span>Pixel 8 / 8 Pro</span>
+            <span class="badge badge-green">Supported</span>
+            <span>Full features</span>
+          </div>
+          <div class="compat-row">
+            <span>Pixel 7 / 7 Pro</span>
+            <span class="badge badge-green">Supported</span>
+            <span>Full features</span>
+          </div>
+          <div class="compat-row">
+            <span>OnePlus 12</span>
+            <span class="badge badge-yellow">Beta</span>
+            <span>Camera lib missing</span>
+          </div>
+          <div class="compat-row">
+            <span>Samsung S24 series</span>
+            <span class="badge badge-yellow">Beta</span>
+            <span>Secure folder disabled</span>
+          </div>
+          <div class="compat-row">
+            <span>Xiaomi 14</span>
+            <span class="badge badge-gray">WIP</span>
+            <span>Kernel work ongoing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ DEV CORNER ═══════════════════ -->
+  <section class="section dev-section" id="dev-corner">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag dev-tag">
+          <i class="ph ph-code-block"></i> Dev Corner
+        </span>
+        <h2 class="section-title">Build on AMX</h2>
+        <p class="section-sub">A live simulator and widget studio — right in your browser.</p>
+      </div>
+
+      <!-- DEV TABS -->
+      <div class="dev-tabs fade-in">
+        <button class="dev-tab active" data-tab="simulator">
+          <i class="ph ph-device-mobile"></i> Simulator
+        </button>
+        <button class="dev-tab" data-tab="widgets">
+          <i class="ph ph-squares-four"></i> Widget Studio
+        </button>
+      </div>
+
+      <!-- ── SIMULATOR ── -->
+      <div class="dev-panel" id="tab-simulator">
+        <div class="sim-layout">
+          <!-- Controls -->
+          <div class="sim-controls glass fade-in">
+            <h4 class="sim-controls-title">
+              <i class="ph ph-sliders"></i> System Controls
+            </h4>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Developer Options</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="devOptionsToggle" />
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Animation Scale</span>
+                <span class="control-value" id="animScaleVal">1×</span>
+              </div>
+              <input type="range" class="slider" id="animScaleSlider" min="0" max="3" step="1" value="1" />
+              <div class="slider-ticks">
+                <span>0.5×</span><span>1×</span><span>2×</span><span>Off</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Glass Intensity</span>
+                <span class="control-value" id="glassIntensityVal">20px</span>
+              </div>
+              <input type="range" class="slider" id="glassSlider" min="0" max="40" step="4" value="20" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>AI Features</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="aiToggle" checked />
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Dark Mode (Phone)</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="phoneDarkToggle" checked />
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sim-debug glass" id="simDebug" style="display:none;">
+              <div class="debug-row">
+                <span>FPS</span><span class="debug-val" id="debugFps">60</span>
+              </div>
+              <div class="debug-row">
+                <span>RAM</span><span class="debug-val" id="debugRam">1.2 GB</span>
+              </div>
+              <div class="debug-row">
+                <span>CPU</span><span class="debug-val" id="debugCpu">12%</span>
+              </div>
+              <div class="debug-row">
+                <span>GPU</span><span class="debug-val" id="debugGpu">8%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="sim-phone-wrap fade-in">
+            <div class="sim-phone glass" id="simPhone">
+              <div class="sim-dev-badge" id="simDevBadge">DEV</div>
+              <div class="sim-status-bar">
+                <span class="sim-time" id="simTime">9:41</span>
+                <div class="sim-status-icons">
+                  <i class="ph ph-wifi-high"></i>
+                  <i class="ph ph-battery-full"></i>
+                </div>
+              </div>
+              <div class="sim-screen" id="simScreen">
+                <div class="sim-widgets">
+                  <div class="sim-widget glass" id="sim-clock-widget">
+                    <div class="sw-time" id="swTime">9:41</div>
+                    <div class="sw-date" id="swDate">Monday, Jun 8</div>
+                  </div>
+                  <div class="sim-widget glass sim-weather">
+                    <i class="ph ph-sun"></i>
+                    <div>
+                      <div class="sw-temp">24°C</div>
+                      <div class="sw-city">San Francisco</div>
+                    </div>
+                  </div>
+                  <div class="sim-widget glass sim-ai" id="simAiWidget">
+                    <div class="sw-ai-label">
+                      <i class="ph ph-brain"></i> AMX AI
+                    </div>
+                    <div class="sw-ai-query">How can I help?</div>
+                  </div>
+                </div>
+                <div class="sim-apps">
+                  <div class="sim-app"><i class="ph ph-camera"></i></div>
+                  <div class="sim-app"><i class="ph ph-phone"></i></div>
+                  <div class="sim-app"><i class="ph ph-chat-circle"></i></div>
+                  <div class="sim-app"><i class="ph ph-globe"></i></div>
+                  <div class="sim-app"><i class="ph ph-terminal"></i></div>
+                  <div class="sim-app"><i class="ph ph-code"></i></div>
+                </div>
+              </div>
+              <div class="sim-home-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── WIDGET STUDIO ── -->
+      <div class="dev-panel hidden" id="tab-widgets">
+        <div class="studio-layout">
+          <!-- Sidebar -->
+          <div class="studio-sidebar glass fade-in">
+            <h4 class="studio-sidebar-title">
+              <i class="ph ph-plus-square"></i> Add Widget
+            </h4>
+            <div class="widget-templates">
+              <button class="widget-template glass" data-type="clock">
+                <i class="ph ph-clock"></i>
+                <span>Clock</span>
+              </button>
+              <button class="widget-template glass" data-type="weather">
+                <i class="ph ph-cloud-sun"></i>
+                <span>Weather</span>
+              </button>
+              <button class="widget-template glass" data-type="stats">
+                <i class="ph ph-chart-line-up"></i>
+                <span>System Stats</span>
+              </button>
+              <button class="widget-template glass" data-type="ai">
+                <i class="ph ph-brain"></i>
+                <span>AI Prompt</span>
+              </button>
+              <button class="widget-template glass" data-type="battery">
+                <i class="ph ph-battery-charging"></i>
+                <span>Battery</span>
+              </button>
+              <button class="widget-template glass" data-type="notes">
+                <i class="ph ph-note-pencil"></i>
+                <span>Quick Note</span>
+              </button>
+            </div>
+
+            <div class="studio-actions">
+              <button class="btn btn-outline btn-sm" id="exportWidgetsBtn">
+                <i class="ph ph-export"></i> Export JSON
+              </button>
+              <button class="btn btn-outline btn-sm" id="clearCanvasBtn">
+                <i class="ph ph-trash"></i> Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas -->
+          <div class="studio-canvas-wrap">
+            <div class="studio-canvas" id="widgetCanvas">
+              <div class="canvas-placeholder" id="canvasPlaceholder">
+                <i class="ph ph-squares-four"></i>
+                <p>Click a widget template to add it here</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export output -->
+        <div class="export-output glass fade-in" id="exportOutput" style="display:none;">
+          <div class="export-header">
+            <span><i class="ph ph-code"></i> Widget Config JSON</span>
+            <button class="btn btn-sm btn-outline" id="copyExportBtn">
+              <i class="ph ph-copy"></i> Copy
+            </button>
+          </div>
+          <pre id="exportPre"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SUPPORT ═══════════════════ -->
+  <section class="section support-section" id="support">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Support</span>
+        <h2 class="section-title">We've Got You</h2>
+        <p class="section-sub">Community-driven. Developer-supported.</p>
+      </div>
+
+      <div class="support-layout">
+        <!-- FAQ -->
+        <div class="faq-wrap fade-in">
+          <h3 class="support-subtitle">FAQ</h3>
+          <div class="faq-list" id="faqList">
+            <div class="faq-item glass">
+              <button class="faq-q">
+                Is AMX safe to use as a daily driver?
+                <i class="ph ph-caret-down faq-icon"></i>
+              </button>
+              <div class="faq-a">AMX is stable on supported devices. Stable builds pass all CTS tests. Google Pay via BankingBridge is supported on Pixel hardware.</div>
+            </div>
+            <div class="faq-item glass">
+              <button class="faq-q">
+                Does AMX support Google Play?
+                <i class="ph ph-caret-down faq-icon"></i>
+              </button>
+              <div class="faq-a">Yes. GMS (Google Mobile Services) can be flashed as a separate package. AMX ships without it by default to respect user choice.</div>
+            </div>
+            <div class="faq-item glass">
+              <button class="faq-q">
+                Will this void my warranty?
+                <i class="ph ph-caret-down faq-icon"></i>
+              </button>
+              <div class="faq-a">Unlocking the bootloader voids the hardware warranty on most devices. The original OS can always be restored. AMX itself provides no warranty changes.</div>
+            </div>
+            <div class="faq-item glass">
+              <button class="faq-q">
+                How does AMX AI differ from Android's Gemini?
+                <i class="ph ph-caret-down faq-icon"></i>
+              </button>
+              <div class="faq-a">AMX AI runs fully on-device with no data leaving your phone. It integrates at the OS level — not as an app overlay — enabling context-aware actions across all system surfaces.</div>
+            </div>
+            <div class="faq-item glass">
+              <button class="faq-q">
+                Can I build apps for AMX like a standard Android app?
+                <i class="ph ph-caret-down faq-icon"></i>
+              </button>
+              <div class="faq-a">Yes. AMX is AOSP-compatible. All standard Android APIs work. AMX adds additional APIs via the AMX SDK for glass UI, AI hooks, and widget protocols.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Community + Bug Report -->
+        <div class="support-right fade-in">
+          <h3 class="support-subtitle">Community</h3>
+          <div class="community-links">
+            <a href="#" class="community-btn glass">
+              <i class="ph ph-discord-logo"></i>
+              <div>
+                <span class="comm-name">Discord</span>
+                <span class="comm-sub">4,200+ members</span>
+              </div>
+              <i class="ph ph-arrow-up-right comm-arrow"></i>
+            </a>
+            <a href="#" class="community-btn glass">
+              <i class="ph ph-github-logo"></i>
+              <div>
+                <span class="comm-name">GitHub</span>
+                <span class="comm-sub">Open source</span>
+              </div>
+              <i class="ph ph-arrow-up-right comm-arrow"></i>
+            </a>
+            <a href="#" class="community-btn glass">
+              <i class="ph ph-chats-circle"></i>
+              <div>
+                <span class="comm-name">Forum</span>
+                <span class="comm-sub">XDA + AMX Forums</span>
+              </div>
+              <i class="ph ph-arrow-up-right comm-arrow"></i>
+            </a>
+          </div>
+
+          <h3 class="support-subtitle" style="margin-top: 2rem;">Report a Bug</h3>
+          <div class="bug-form glass">
+            <input class="glass-input" type="text" placeholder="Device model" id="bugDevice" />
+            <input class="glass-input" type="text" placeholder="AMX version" id="bugVersion" />
+            <textarea class="glass-input" rows="4" placeholder="Describe the issue…" id="bugDesc"></textarea>
+            <button class="btn btn-primary" id="bugSubmitBtn">
+              <i class="ph ph-paper-plane-tilt"></i> Submit Report
+            </button>
+            <div class="bug-confirm" id="bugConfirm" style="display:none;">
+              <i class="ph ph-check-circle"></i> Report submitted. Thank you!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer glass">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-a footer-a">A</span>
+        <div>
+          <span class="footer-title">AMX</span>
+          <span class="footer-sub">Android Reimagined</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#docs">Docs</a>
+        <a href="#download">Download</a>
+        <a href="#dev-corner">Dev</a>
+        <a href="#support">Support</a>
+        <a href="#">Privacy</a>
+        <a href="#">License</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 AMX Project. Open Source under Apache 2.0.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Widget Settings Modal -->
+  <div class="modal-overlay" id="widgetModal" style="display:none;">
+    <div class="modal glass" id="widgetModalInner">
+      <div class="modal-header">
+        <h4 id="modalTitle">Widget Settings</h4>
+        <button class="modal-close" id="modalClose"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" id="modalShare">
+          <i class="ph ph-share-network"></i> Share
+        </button>
+        <button class="btn btn-primary btn-sm" id="modalSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
