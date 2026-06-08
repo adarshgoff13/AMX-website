@@ -575,7 +575,47 @@ const WidgetStudio = (() => {
     }
   };
 
+  // Size → CSS width mapping
+  const SIZE_WIDTHS = { '1x1': '140px', '2x1': '200px', '2x2': '200px', '3x1': '280px' };
+  const SIZE_HEIGHTS = { '1x1': '100px', '2x1': '100px', '2x2': '180px', '3x1': '100px' };
+
+  // Theme → CSS overrides
+  const applyWidgetTheme = (el, theme) => {
+    el.style.removeProperty('background');
+    el.style.removeProperty('border-color');
+    el.style.removeProperty('color');
+    if (theme === 'dark') {
+      el.style.background = 'rgba(10,10,14,0.85)';
+      el.style.borderColor = 'rgba(255,255,255,0.08)';
+      el.style.color = '#ffffff';
+    } else if (theme === 'light') {
+      el.style.background = 'rgba(255,255,255,0.92)';
+      el.style.borderColor = 'rgba(0,0,0,0.08)';
+      el.style.color = '#1d1d1f';
+    }
+    // silver = default glass, no override needed
+  };
+
+  const applyWidgetSize = (el, size) => {
+    el.style.width = SIZE_WIDTHS[size] || '200px';
+    el.style.minHeight = SIZE_HEIGHTS[size] || '100px';
+  };
+
   const createWidget = (type) => {
+    // Max 12 widgets
+    if (widgets.length >= 12) {
+      const msg = canvas?.querySelector('.canvas-limit-msg');
+      if (!msg) {
+        const notice = document.createElement('div');
+        notice.className = 'canvas-limit-msg';
+        notice.style.cssText = 'width:100%;text-align:center;font-size:0.8rem;color:var(--text-tertiary);padding:8px 0';
+        notice.textContent = 'Max 12 widgets reached. Clear some to add more.';
+        canvas?.appendChild(notice);
+        setTimeout(() => notice.remove(), 2500);
+      }
+      return null;
+    }
+
     const config = { ...WIDGET_DEFAULTS[type], id: Date.now() };
     widgets.push(config);
 
@@ -589,6 +629,9 @@ const WidgetStudio = (() => {
       <button class="widget-gear" title="Settings"><i class="ph ph-gear"></i></button>
       ${renderWidgetContent(type)}
     `;
+
+    applyWidgetSize(el, config.size);
+    applyWidgetTheme(el, config.theme);
 
     // Gear click → modal
     el.querySelector('.widget-gear').addEventListener('click', (e) => {
@@ -708,16 +751,23 @@ const WidgetStudio = (() => {
     modalClose?.addEventListener('click', () => { if (modal) modal.style.display = 'none'; });
     modal?.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
 
-    // Modal save
+    // Modal save — update config AND apply visually to the element
     modalSave?.addEventListener('click', () => {
       if (!activeWidgetEl) return;
       const id = parseInt(activeWidgetEl.dataset.id);
       const w = widgets.find(x => x.id === id);
       const sizeEl = $('#modalSize');
       const themeEl = $('#modalTheme');
-      if (w && sizeEl) w.size = sizeEl.value;
-      if (w && themeEl) w.theme = themeEl.value;
+      if (w && sizeEl) {
+        w.size = sizeEl.value;
+        applyWidgetSize(activeWidgetEl, w.size);
+      }
+      if (w && themeEl) {
+        w.theme = themeEl.value;
+        applyWidgetTheme(activeWidgetEl, w.theme);
+      }
       if (modal) modal.style.display = 'none';
+      activeWidgetEl = null;
     });
 
     // Modal share
